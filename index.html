@@ -15,8 +15,23 @@
         <h1>跨境<span>单品售价</span>计算器</h1>
         <p class="subtitle">从成本、平台费率与目标利润率，快速反推建议售价。</p>
       </div>
-      <div class="exchange-pill" aria-label="美元兑人民币汇率">
-        <span>汇率</span><strong>1 USD = <output id="headerExchange">6.7</output> CNY</strong>
+      <div class="exchange-pill" role="group" aria-label="汇率设置">
+        <label class="exchange-row">
+          <span>汇率</span>
+          <select id="currency" aria-label="汇率目标货币">
+            <option value="USD">美元 USD</option>
+            <option value="EUR">欧元 EUR</option>
+            <option value="GBP">英镑 GBP</option>
+            <option value="JPY">日元 JPY</option>
+          </select>
+        </label>
+        <label class="exchange-row">
+          <strong>1 <span id="exchangeCurrency">USD</span> =</strong>
+          <input id="exchangeRate" type="number" min="0" step="any" value="6.7" aria-label="每单位外币折合人民币" aria-describedby="exchangeStatus" />
+          <strong>CNY</strong>
+        </label>
+        <label class="exchange-toggle"><input id="autoExchange" type="checkbox" /> 自动更新汇率</label>
+        <small id="exchangeStatus" role="status">手动汇率</small>
       </div>
     </header>
 
@@ -36,17 +51,16 @@
           <label class="field"><span>国际物流（含货代） <em>¥</em></span><input id="internationalShipping" type="number" min="0" step="0.1" value="67" /></label>
           <label class="field"><span>获客成本 <em>¥</em></span><input id="acquisitionCost" type="number" min="0" step="0.1" value="0" /></label>
           <label class="field"><span>退货及其他预留 <em>¥</em></span><input id="returnsReserve" type="number" min="0" step="0.1" value="10" /></label>
-          <label class="field"><span>平台抽佣 <em>%</em></span><input id="commissionRate" type="number" min="0" max="99" step="0.1" value="5" /></label>
-          <label class="field"><span>美元兑人民币 <em>¥</em></span><input id="exchangeRate" type="number" min="0.01" step="0.01" value="6.7" /></label>
+          <label class="field"><span>平台抽佣 <em>%</em></span><input id="commissionRate" type="number" min="0" max="99" step="0.1" value="9" /></label>
         </div>
 
         <div class="profit-control">
           <div class="profit-label-row">
             <div><span class="field-title">目标利润率</span><small>利润 ÷ 单品售价</small></div>
-            <label class="compact-input"><input id="profitRateInput" type="number" min="0" max="94" step="0.1" value="35" /><span>%</span></label>
+            <label class="compact-input"><input id="profitRateInput" type="number" min="0" max="150" step="0.1" value="35" aria-label="目标利润率（百分比）" /><span>%</span></label>
           </div>
-          <input id="profitRateSlider" class="profit-slider" type="range" min="0" max="90" step="0.1" value="35" aria-label="目标利润率滑动条" />
-          <div class="slider-scale"><span>0%</span><span>45%</span><span>90%</span></div>
+          <input id="profitRateSlider" class="profit-slider" type="range" min="0" max="150" step="0.1" value="35" aria-label="目标利润率滑动条" />
+          <div class="slider-scale"><span>0%</span><span>75%</span><span>150%</span></div>
         </div>
 
         <p class="input-note">平台抽佣与利润率均按售价计算；可用输入框精确填写利润率。</p>
@@ -62,10 +76,10 @@
           <div id="resultContent">
             <div class="price-row">
               <div class="price-item cny"><span>售价（人民币）</span><strong id="priceCny">¥264.0</strong></div>
-              <div class="price-item usd"><span>售价（美元）</span><strong id="priceUsd">$39.4</strong></div>
+              <div class="price-item foreign"><span id="foreignPriceLabel">售价（美元）</span><strong id="priceForeign"></strong></div>
             </div>
             <div class="metric-grid">
-              <div class="metric profit"><span>目标利润</span><strong id="profitCny">¥52.8</strong><small id="profitUsd">$7.9</small></div>
+              <div class="metric profit"><span>目标利润</span><strong id="profitCny">¥52.8</strong><small id="profitForeign"></small></div>
               <div class="metric"><span>固定成本</span><strong id="fixedCost">¥198.0</strong><small>不含按售价计费项</small></div>
               <div class="metric"><span>毛利率</span><strong id="grossMargin">56.4%</strong><small>（售价 − 采购成本）÷ 售价</small></div>
             </div>
@@ -91,7 +105,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>利润率</th><th class="price-cny">售价（元）</th><th class="price-usd">售价（美元）</th><th class="profit-col">利润（元）</th><th class="profit-col">利润（美元）</th></tr></thead>
+            <thead><tr><th>利润率</th><th class="price-cny">售价（元）</th><th class="price-usd" id="tableForeignPrice">售价（美元）</th><th class="profit-col">利润（元）</th><th class="profit-col" id="tableForeignProfit">利润（美元）</th></tr></thead>
             <tbody id="rateTableBody"></tbody>
           </table>
         </div>

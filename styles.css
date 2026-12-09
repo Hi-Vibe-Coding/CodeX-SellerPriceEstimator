@@ -18,3 +18,16 @@ h1,h2,p { margin-top:0; } h1 { margin-bottom:9px; font-size:30px; letter-spacing
 footer { color:#8b9697; font-size:11px; margin-top:17px; text-align:center; }
 @media (max-width:1180px) { .workspace { grid-template-columns:minmax(290px,.9fr) minmax(420px,1.4fr); }.table-card { grid-column:1 / -1; }.field-grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:720px) { .app-shell { padding:26px 14px 18px; }.page-header { display:block; }.exchange-pill { margin-top:18px; width:max-content; }.workspace { display:block; }.card { margin-bottom:14px; padding:18px; }.field-grid { grid-template-columns:1fr; }.price-row,.metric-grid { grid-template-columns:1fr; }.metric + .metric { padding-left:0; border-left:0; border-top:1px solid var(--line); }.table-wrap { margin:0 -18px -18px; }.table-wrap th:first-child,.table-wrap td:first-child { padding-left:18px; }.table-wrap th:last-child,.table-wrap td:last-child { padding-right:18px; } }
+.exchange-pill { display:grid; width:min(100%, 270px); flex-shrink:0; white-space:normal; }
+.exchange-row,.exchange-toggle { display:flex; align-items:center; gap:8px; }
+.exchange-row strong,.exchange-row > span { white-space:nowrap; }
+.exchange-row input,.exchange-row select { flex:1; min-width:0; width:100%; }
+.exchange-row select { background:#fff; color:var(--ink); border:1px solid #cdd8d8; border-radius:5px; padding:8px; font:inherit; }
+.exchange-row input:disabled { background:#edf0ee; color:#4d5e64; }
+.exchange-toggle input { width:auto; margin:0; accent-color:var(--teal); }
+#exchangeStatus { min-height:1.4em; }
+.price-item.foreign { background:#eef5fa; }
+.price-item.foreign strong { color:var(--blue); overflow-wrap:anywhere; }
+.table-wrap { max-height:625px; }
+.table-wrap th { position:sticky; top:0; background:var(--paper); }
+.table-wrap .unavailable td[colspan] { color:var(--muted); }
