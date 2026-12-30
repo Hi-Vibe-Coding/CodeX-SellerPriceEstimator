@@ -139,12 +139,12 @@ function update() {
   }
   const c = clean(data.commission, 6);
   const p = clean(data.profit, 6);
-  $('formulaValues').textContent = `单品售价 = ${clean(data.purchase)} + ${clean(data.domestic)} + ${clean(data.international)} + 单品售价 × ${c} + ${clean(data.acquisition)} + ${clean(data.reserve)} + 单品售价 × ${p}`;
-  $('formulaFixed').textContent = `单品售价 = ${clean(data.fixed)} + 单品售价 × ${c} + 单品售价 × ${p}`;
-  $('formulaRearrange').textContent = `单品售价 = ${clean(data.fixed)} ÷ (1 − ${c} − ${p})`;
-  const converted = result && data.exchange ? ` ≈ ${foreignMoney(result.price / data.exchange, data)}` : '';
+  const costs = [data.purchase, data.domestic, data.international, data.acquisition, data.reserve].map(value => clean(value)).join(' + ');
+  const denominator = clean(1 - (data.commission + data.profit), 6);
+  $('formulaValues').textContent = `单品售价 = (${costs}) ÷ (1 − ${c} − ${p}) = ${clean(data.fixed)} ÷ ${denominator}`;
+  const converted = result && data.exchange ? foreignMoney(result.price / data.exchange, data) : null;
   $('formulaFinal').textContent = result
-    ? `单品售价 = ${clean(data.fixed)} ÷ ${clean(result.denominator, 6)} ≈ ${money(result.price)}${converted}（利润率 ${percent(data.profit * 100)}）`
+    ? `单品售价 = ${converted ?? money(result.price)}（利润率 ${percent(data.profit * 100)}）`
     : '分母小于或等于 0，无法按当前费率计算售价。';
   updateTable(data);
 }
